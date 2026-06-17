@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bellessia | Italian Discipline, Indian Craftsmanship</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e8e1d8",
+                        "error": "#ba1a1a",
+                        "primary": "#000000",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f7f0e6",
+                        "primary-container": "#1c1b1b",
+                        "secondary-fixed": "#e4e2de",
+                        "surface-bright": "#fff8f1",
+                        "surface-dim": "#e0d9d0",
+                        "on-tertiary-fixed": "#281800",
+                        "on-secondary-container": "#636360",
+                        "tertiary-fixed": "#fedeb2",
+                        "on-secondary-fixed-variant": "#474744",
+                        "surface-container-high": "#eee7de",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-primary-container": "#858383",
+                        "on-surface": "#1e1b16",
+                        "on-secondary-fixed": "#1b1c1a",
+                        "inverse-surface": "#33302a",
+                        "primary-fixed": "#e5e2e1",
+                        "surface-container": "#f4ede4",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#5f5e5e",
+                        "inverse-primary": "#c9c6c5",
+                        "outline": "#747878",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "tertiary": "#000000",
+                        "error-container": "#ffdad6",
+                        "surface": "#fff8f1",
+                        "on-surface-variant": "#444748",
+                        "tertiary-container": "#281800",
+                        "outline-variant": "#c4c7c7",
+                        "secondary": "#5e5e5c",
+                        "on-tertiary-container": "#9a805b",
+                        "secondary-fixed-dim": "#c8c6c3",
+                        "secondary-container": "#e1dfdc",
+                        "surface-container-highest": "#e8e1d8",
+                        "background": "#fff8f1",
+                        "on-background": "#1e1b16",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#584323",
+                        "tertiary-fixed-dim": "#e0c298"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "stack-lg": "120px",
+                        "unit": "8px",
+                        "stack-sm": "16px",
+                        "container-max": "1440px",
+                        "stack-md": "48px",
+                        "margin-mobile": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Libre Caslon Text"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Libre Caslon Text"],
+                        "display-lg": ["Libre Caslon Text"],
+                        "headline-lg": ["Libre Caslon Text"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                        "display-lg": ["80px", {"lineHeight": "88px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            animation: marquee 40s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        body {
+            cursor: default;
+            background-color: #fff8f1; /* surface */
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .line-draw {
+            width: 0%;
+            height: 1px;
+            background: currentColor;
+            transition: width 1s ease-out;
+        }
+        
+        .line-draw.active {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background antialiased selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-20 w-full bg-surface/80 dark:bg-surface-container/80 backdrop-blur-xl border-b border-primary/10 transition-all duration-500" id="navbar">
+<div class="flex items-center gap-8">
+<div class="hidden md:flex gap-6">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-primary border-b border-primary pb-1" href="#">Collections</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-secondary-container hover:text-primary transition-colors duration-300" href="#">Maison</a>
+</div>
+</div>
+<a class="absolute left-1/2 -translate-x-1/2 font-headline-md text-headline-md uppercase tracking-tighter text-primary" href="/">
+            Bellessia
+        </a>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-6">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-secondary-container hover:text-primary transition-colors duration-300" href="#">Journal</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-secondary-container hover:text-primary transition-colors duration-300" href="#">Bespoke</a>
+</div>
+<div class="flex gap-4">
+<button class="material-symbols-outlined text-primary hover:opacity-70 transition-opacity">shopping_bag</button>
+<button class="material-symbols-outlined text-primary hover:opacity-70 transition-opacity">person</button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-screen w-full overflow-hidden flex items-center justify-center">
+<div class="absolute inset-0 z-0">
+<img alt="Campaign Image" class="w-full h-full object-cover brightness-[0.85]" data-alt="A cinematic, wide-angle shot of a woman in an elegant, structured ivory blazer standing within an ancient Italian architectural courtyard. She holds a premium black full-grain leather Bellessia handbag. The sunlight filters through high arched windows, casting soft, rhythmic shadows on the weathered stone walls. The overall mood is one of quiet luxury, timeless sophistication, and serene discipline." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIWFF0GFWxjuXmn0yba4MHY_-sK4qQFZw7jwcj-jfRomroE7QpYXVkJUi0lMrkvXq7b3Sw-KY6PdjbTRGHoucrvTALNrOniBECKrUHbGAtDiru28fr-CqqLPio_PgWw7Z_F1e0EyQNN0iyrY6qSiuhsTTNlY30CVzeuEyELal_QeLIOgYo45XuJ2sKhD8pHE5wQ7Nhz16mDUBcLzjYxGLbfkFLJvKtx-olYZGLzARMeBUJPdeofqRPsMvZV5XvP517rdrldEft-6ty"/>
+</div>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-4xl">
+<h1 class="font-display-lg text-display-lg text-white mb-stack-sm leading-tight reveal" id="hero-title">
+                Designed with <span class="italic">Italian Discipline</span>.<br/>Crafted by Indian Artisans.
+            </h1>
+<p class="font-body-lg text-body-lg text-white/90 mb-stack-md max-w-2xl mx-auto reveal" style="transition-delay: 0.2s">
+                Timeless leather pieces created for a lifetime of elegance.
+            </p>
+<div class="reveal" style="transition-delay: 0.4s">
+<a class="inline-block bg-white text-primary px-12 py-5 font-label-sm text-label-sm uppercase tracking-widest hover:bg-primary hover:text-white transition-all duration-500" href="#">
+                    Explore Collection
+                </a>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-white opacity-50">expand_more</span>
+</div>
+</section>
+<!-- Values Marquee -->
+<div class="bg-surface-container-highest py-6 border-y border-primary/5 overflow-hidden">
+<div class="marquee flex gap-12 font-label-sm text-label-sm uppercase tracking-[0.2em] text-primary/60">
+<span>Full Grain Leather • Lifetime Service Warranty • Ethical Craftsmanship • Limited Production • Designed to Last •</span>
+<span>Full Grain Leather • Lifetime Service Warranty • Ethical Craftsmanship • Limited Production • Designed to Last •</span>
+<span>Full Grain Leather • Lifetime Service Warranty • Ethical Craftsmanship • Limited Production • Designed to Last •</span>
+<span>Full Grain Leather • Lifetime Service Warranty • Ethical Craftsmanship • Limited Production • Designed to Last •</span>
+</div>
+</div>
+<!-- Featured Collection (Editorial Grid) -->
+<section class="py-stack-lg px-margin-desktop max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-stack-lg reveal">
+<div class="max-w-xl">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary mb-4 block">The Essentials</span>
+<h2 class="font-headline-lg text-headline-lg">Objects of Intention</h2>
+</div>
+<a class="font-label-sm text-label-sm uppercase tracking-widest border-b border-primary pb-1 hover:opacity-60 transition-opacity" href="#">View All</a>
+</div>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Large Feature -->
+<div class="col-span-12 md:col-span-7 group reveal">
+<div class="aspect-[4/5] overflow-hidden bg-surface-variant mb-6">
+<img alt="Bellessia Tote Bag" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa40bTbC58rEcrJXjH55MeMQGGQV9ehvrtSVndhqn1xm36x-s9bnk_eMTXyB5dqImxCeP47EOAg8DeFPH_fzoJAR87QrFNe82Z8TsS64IKfXf9qSsDlTIKeQUsuwHQ0YcwpCDAZJZGqPB0VZ9oxXR-R6NcHVkgtQ8LPy3vzyA3fhyo3h82MENwNBMCItfBG4fX0Hslv5Vg3PJJzVb2cYVBuIfzvzkA4Cfh_9GRFdw96BmV74EnnD7f7HmaIL8vtahnxQOg2l1pVEAz"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md mb-2">The Heritage Tote</h3>
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Available in Obsidian &amp; Sienna</p>
+</div>
+<span class="font-body-md text-body-md">₹ 42,000</span>
+</div>
+</div>
+<!-- Side Column -->
+<div class="col-span-12 md:col-span-5 flex flex-col gap-gutter">
+<div class="group reveal" style="transition-delay: 0.2s">
+<div class="aspect-square overflow-hidden bg-surface-variant mb-6">
+<img alt="Leather Clutch" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" data-alt="A sophisticated close-up of a structured leather clutch resting on a minimalist marble surface. The lighting is dramatic, high-contrast, emphasizing the fine pebbled texture of the leather. The color palette is composed of soft beige and deep charcoal tones, reflecting the quiet luxury aesthetic of Bellessia." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg6t3-h1rYjmRsePH56EcWGT814b9qejb8H1qXPdctgbSbKaKiWISmELFM1fiZMSEY5P9Kq3dqNvqnWVI9PiU5tp3E6YYYQvPZzNtDky8u4xybB_SlqU3f2Oaz1rPqLbuezRMqjYp6mRSLirwbNv41b4hRamwu9Q1iO_9Jmb5p9ZDG0FqqOY1hPcaTLxNIzhnFugQImhOyk041IwNvziHLlaqmZf8rQOKCbM7z0LJxeGXQxfdzy9TIJG-EmSweQSL-yxaspG7R2eYl"/>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md mb-2">Maison Portfolio</h3>
+<span class="font-body-md text-body-md">₹ 18,500</span>
+</div>
+</div>
+<div class="group reveal" style="transition-delay: 0.4s">
+<div class="aspect-[3/4] overflow-hidden bg-surface-variant mb-6">
+<img alt="Saddle Bag" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" data-alt="A luxury leather saddle bag in a rich espresso brown, hanging elegantly against a minimalist plaster wall. The craftsmanship is evident in the precise stitching and polished gold hardware. The scene is illuminated by soft, natural morning light, creating an atmosphere of exclusivity and meticulous Indian craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM_P7srVK7Soh_tCza65pOxwJoV7Nnj7fnjXD1CCMCU6w1mawo53OxgHFd5MAj7rHabUxkaicSnQdHcvHNOnqMHXNkxLblLlwe8TVMyJzZ37YKKSRebcAYDCfS-tits0JhMU4BCMHjQTKVEQa2h5W1DYvmdrxvk_IoXExGVxp6abZdwFA4IH1rCTGoZkXgKiN-zD_N8SfJ7OebDijFdXXsFn2qlF7l9eGf9tGRd0neD4LU36RXdv1fRZm2AO36g52mEEuFoCKU_jj2"/>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md mb-2">Curvado Saddle</h3>
+<span class="font-body-md text-body-md">₹ 28,900</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Brand Story (Split Screen) -->
+<section class="bg-primary text-white py-0 flex flex-col md:flex-row min-h-[80vh]">
+<div class="w-full md:w-1/2 relative overflow-hidden h-[50vh] md:h-auto">
+<img alt="Indian Heritage" class="w-full h-full object-cover opacity-80" data-alt="An atmospheric, close-up photograph of an Indian master craftsman’s hands meticulously working with high-quality leather. The setting is a heritage workshop with warm, amber lighting that highlights the dust motes and the rich texture of the material. The image captures the intersection of ancient artisanal tradition and high-end luxury fashion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8rMMMwleQLjZYiIjju8ryTwJ2SYebxtn5jdPm4szmk8eiM6T7mChW2V46Qx_1_g08bhnud5PKSIw7cLvIh1bdxW3vQDow3EDkLKdtUy7EdRKbJEM36ju3Zt8bkrKHRl1JQFllTzptWMUaep6kckVEIpqDFVu75l2I_o23-nsXtsd7uSCHpNts1u8Z66znNKPoCKX5VJ4dCQk5MmJhGUwdD-ov2AH7W6jHgAUJCDB_XyvZ5d7Qzenqcbi_m4gQkzw-weMEAWOy4DfO"/>
+</div>
+<div class="w-full md:w-1/2 flex items-center px-margin-mobile md:px-32 py-20 bg-primary">
+<div class="max-w-md reveal">
+<span class="font-label-sm text-label-sm uppercase tracking-[0.3em] text-on-primary-container mb-8 block">Our Philosophy</span>
+<h2 class="font-display-lg text-headline-lg mb-stack-md leading-tight">Redefining <span class="italic">Indian Luxury</span> for the World.</h2>
+<p class="font-body-lg text-body-lg text-on-primary-container mb-stack-md">
+                    Bellessia was born from a singular obsession: to fuse the geometric discipline of Italian design with the soul of Indian artisanship. We do not mass-produce; we curate.
+                </p>
+<div class="line-draw mb-stack-md text-on-primary-container"></div>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-white border-b border-white pb-1 hover:opacity-70 transition-opacity" href="#">Read The Journal</a>
+</div>
+</div>
+</section>
+<!-- Craftsmanship Experience (Macro Texture) -->
+<section class="relative h-[70vh] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Leather Texture" class="w-full h-full object-cover grayscale brightness-50" data-alt="A stunning macro close-up of full-grain leather, showcasing the intricate natural pores, subtle grain variations, and the high-end sheen of the finish. The image is captured in extreme detail, emphasizing the tactile quality and premium nature of the material. The lighting is low-key, creating deep shadows and luminous highlights across the textured surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjpOs6W22MFvreWsCGh4V0ss5PHAT1eeF5sD1w7p-p7ZumhSs-Ng4eorExgqxxIqPcQtA7lvTVy4fXqPKwRhEPuIJi5Q5b-Fz0Ro6tWldBc8N9KcbetAG4i7baTPtNlvctiA4CO3Inp08BbckRbpKOia69LsvkN334djLUF2YGRv4mOFXIL4Xixmvn73BLK05Q4QFuySjLWyIjQ5eVjfyV-4xLjpzHKq8cEDD__ymqIhpGB-HRLUmjBZZSJHcfjy0jUJ3tsykW8pJK"/>
+</div>
+<div class="relative z-10 text-center text-white px-margin-mobile reveal">
+<h2 class="font-display-lg text-display-lg mb-6 leading-tight">Luxury Begins Where Craft <br/><span class="italic">Meets Obsession.</span></h2>
+<p class="font-label-sm text-label-sm uppercase tracking-[0.4em] text-white/60">Every stitch is a signature.</p>
+</div>
+</section>
+<!-- Unboxing Journey -->
+<section class="py-stack-lg bg-surface">
+<div class="px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-stack-lg items-center">
+<div class="order-2 md:order-1 reveal">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary mb-4 block">The Experience</span>
+<h2 class="font-headline-lg text-headline-lg mb-stack-md">The Art of Arrival</h2>
+<p class="font-body-lg text-body-lg text-on-secondary-container mb-stack-md">
+                    From the moment it leaves our Maison, your piece is treated as a masterpiece. Wrapped in sustainable canvas and housed in our signature gold-embossed case, the Bellessia unboxing is a ritual of slow discovery.
+                </p>
+<ul class="space-y-4 font-label-sm text-label-sm uppercase tracking-widest text-primary">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]">verified</span> Signature Canvas Dust Bag
+                    </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]">verified</span> Hand-numbered Certificate
+                    </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]">verified</span> Personalized Note
+                    </li>
+</ul>
+</div>
+<div class="order-1 md:order-2 reveal" style="transition-delay: 0.3s">
+<div class="relative aspect-square">
+<img alt="Unboxing Bellessia" class="w-full h-full object-cover" data-alt="An exquisite flat-lay of Bellessia luxury packaging. A textured ivory white box with 'BELLESSIA' embossed in gold sits partially open, revealing a soft linen dust bag and a hand-written note on heavy cardstock tied with a silk ribbon. The scene is set on a white marble surface under soft, natural daylight, reflecting an elite and premium brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACrBBZQ8GUbSh5mwfZ2kJl5WuAsya6IYOLmmPcEx5WhWvymhts0zOoj49fHBdr6w3lcYlZNZKk1Pc5y3yBaOw2HGtMEvemIracgrFRzHAfgJ-Hlu8r6I6diS_NP1coRqc6uY4-B4uRa1RwOotirBusUJOfnB4zjymVHNVpRkSTIvF6SZprLFkhqWHTMAQ5rQBPFdrtGtSpFFbleYUwvWCtWnohN5oJ2kv7n_arJ55qrdsyHCwB4fqHVg55rAX5_H7_ZvOWNeLdauhR"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Lookbook / Journal -->
+<section class="py-stack-lg bg-surface-container-low overflow-hidden">
+<div class="px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-stack-lg reveal">
+<h2 class="font-display-lg text-headline-lg mb-4">The Journal</h2>
+<p class="font-label-sm text-label-sm uppercase tracking-[0.2em] text-secondary">Notes on slow luxury and artisanal life</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<article class="group cursor-pointer reveal">
+<div class="aspect-[3/4] overflow-hidden mb-6">
+<img alt="Article 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" data-alt="A minimal, high-fashion editorial shot of a model wearing neutral tones, carrying a sleek Bellessia leather bag. The background is a brutalist concrete structure with sharp sunlight and dark shadows. The image captures the 'Modern Editorial' spirit of the brand, blending architectural form with luxury fashion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoYrOQP0QqCxBHOKiYRi65gIsFHtI4GnUlrhAobg0cc9HltQCFHKnaSlLTCQme97KJU_rpusX0PV6t_wdwU4WpmSsyCbYmbkvsWps3MplVGtDAelPv5-a6Q3-H4tJ4w8fDcwgRG-RpCWxcO-KEHrmtiI7XCU6Trdjuwu_Dlv9G7DXaUE6UxWhHYLUYppE0f-V7-YcOHrLnPC4fjGJcRPwjRTDSlywz89DeK_UxBCBvTUKEmYVXtZJVJWhEoaVWZEKIQN_VoXA9KzTW"/>
+</div>
+<span class="font-label-sm text-label-sm text-secondary uppercase mb-2 block">Volume 04</span>
+<h3 class="font-headline-md text-[24px] group-hover:italic transition-all">Sourcing the Soul: Material Origins</h3>
+</article>
+<article class="group cursor-pointer reveal" style="transition-delay: 0.2s">
+<div class="aspect-[3/4] overflow-hidden mb-6">
+<img alt="Article 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" data-alt="A top-down aesthetic shot of a drafting table in a design studio. Sketched designs for handbags lie next to leather samples, a metal ruler, and a brass compass. The mood is one of meticulous planning and design discipline, rendered in a sophisticated palette of neutrals and warm wood tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS804cytuKEg1kqysBW8RA8lNRYkIZ8lwZgLf38Q13h854JDzZpxElAhNQa4wW3QlZNkZoxMVVRsOcOPWSVL55WEGMVos3yMyM-7gDa6ELwqrbPVRsjuUyoKbdVeM0dWmP5bZQZRtcb52C0DwVtzEJLVnjXAI3gTvKwmQBGsm2yqf0doCF1td78V2e2jtgiRMimlBAqiW6K3GGCEVK_9aFdTbjd1Qb7BBXOKNu591Hrj1FoDskdcgZtAHKY-wpuRwZVE87l3WEE5iO"/>
+</div>
+<span class="font-label-sm text-label-sm text-secondary uppercase mb-2 block">Volume 04</span>
+<h3 class="font-headline-md text-[24px] group-hover:italic transition-all">Form Follows Feeling: The Design Process</h3>
+</article>
+<article class="group cursor-pointer reveal" style="transition-delay: 0.4s">
+<div class="aspect-[3/4] overflow-hidden mb-6">
+<img alt="Article 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" data-alt="A minimalist street style shot in an Italian piazza. A person walks past ancient stone columns, their Bellessia leather bag catching the golden hour light. The image emphasizes the versatility and timeless elegance of the products within a historical European setting, focusing on subtle luxury and high-fashion aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYni0XjAa6w3kuLoWFmNpttaqZIgy-hHPIqGvvt_qNk_17eLZ2h7tZvVL43Hq27SUyz_4OBokxEovB6JNtSVTSFTr01t8EcjCpMEwIiWjAVJnI_4gcFlhu94lwYQV2n2SBh6P9a0uOhuXcLtVVunwMcebBidfuiNXLiXer517vCyQznLSplKTesOL4gdAmqmJb-rlssKp71aLjyU3KN_3yIhBeUMXaVcA0r7TE97xJbLRX_37nsZ_P0fXeoGsNBDe5-CZRzNrz1p6o"/>
+</div>
+<span class="font-label-sm text-label-sm text-secondary uppercase mb-2 block">Volume 04</span>
+<h3 class="font-headline-md text-[24px] group-hover:italic transition-all">The Architecture of a Wardrobe</h3>
+</article>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-primary-container w-full py-stack-lg border-t border-primary/5">
+<div class="grid grid-cols-12 gap-gutter px-margin-desktop max-w-container-max mx-auto">
+<!-- Brand & Contact -->
+<div class="col-span-12 md:col-span-4 mb-12 md:mb-0">
+<a class="font-headline-lg text-headline-lg text-primary dark:text-on-primary-fixed mb-8 block" href="#">Bellessia</a>
+<p class="font-body-md text-body-md text-secondary dark:text-secondary-fixed-dim mb-8 max-w-xs">
+                    Crafting the future of Indian luxury through uncompromising quality and timeless Italian design.
+                </p>
+<div class="flex gap-6">
+<a class="material-symbols-outlined text-primary dark:text-on-primary-fixed hover:opacity-60 transition-opacity" href="#">facebook</a>
+<a class="material-symbols-outlined text-primary dark:text-on-primary-fixed hover:opacity-60 transition-opacity" href="#">camera</a>
+<a class="material-symbols-outlined text-primary dark:text-on-primary-fixed hover:opacity-60 transition-opacity" href="#">mail</a>
+</div>
+</div>
+<!-- Links Column 1 -->
+<div class="col-span-6 md:col-span-2">
+<h4 class="font-label-sm text-label-sm uppercase tracking-widest text-primary dark:text-on-primary-fixed mb-6">Maison</h4>
+<ul class="space-y-4">
+<li><a class="font-body-md text-body-md text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-primary-fixed transition-colors underline decoration-1 underline-offset-4" href="#">Craftsmanship</a></li>
+<li><a class="font-body-md text-body-md text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-primary-fixed transition-colors underline decoration-1 underline-offset-4" href="#">Material Origins</a></li>
+<li><a class="font-body-md text-body-md text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-primary-fixed transition-colors underline decoration-1 underline-offset-4" href="#">Bespoke</a></li>
+<li><a class="font-body-md text-body-md text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-primary-fixed transition-colors underline decoration-1 underline-offset-4" href="#">The Journal</a></li>
+</ul>
+</div>
+<!-- Links Column 2 -->
+<div class="col-span-6 md:col-span-2">
+<h4 class="font-label-sm text-label-sm uppercase tracking-widest text-primary dark:text-on-primary-fixed mb-6">Service</h4>
+<ul class="space-y-4">
+<li><a class="font-body-md text-body-md text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-primary-fixed transition-colors underline decoration-1 underline-offset-4" href="#">Shipping &amp; Returns</a></li>
+<li><a class="font-body-md text-body-md text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-primary-fixed transition-colors underline decoration-1 underline-offset-4" href="#">Privacy Policy</a></li>
+<li><a class="font-body-md text-body-md text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-primary-fixed transition-colors underline decoration-1 underline-offset-4" href="#">Warranty</a></li>
+<li><a class="font-body-md text-body-md text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-primary-fixed transition-colors underline decoration-1 underline-offset-4" href="#">Terms</a></li>
+</ul>
+</div>
+<!-- Newsletter -->
+<div class="col-span-12 md:col-span-4 mt-12 md:mt-0">
+<h4 class="font-label-sm text-label-sm uppercase tracking-widest text-primary dark:text-on-primary-fixed mb-6">Join the Circle</h4>
+<p class="font-body-md text-body-md text-secondary dark:text-secondary-fixed-dim mb-6">Receive exclusive invitations to collection drops and private viewings.</p>
+<div class="relative">
+<input class="w-full bg-transparent border-0 border-b border-primary/20 focus:ring-0 focus:border-primary py-4 px-0 font-body-md text-primary outline-none transition-all" placeholder="Email Address" type="email"/>
+<button class="absolute right-0 top-1/2 -translate-y-1/2 material-symbols-outlined text-primary">arrow_forward</button>
+</div>
+</div>
+<!-- Copyright -->
+<div class="col-span-12 pt-stack-lg border-t border-primary/5 flex flex-col md:flex-row justify-between items-center gap-6 mt-12">
+<p class="font-label-sm text-label-sm text-secondary dark:text-on-secondary-fixed-variant uppercase tracking-widest">© 2024 BELLESSIA MAISON. ALL RIGHTS RESERVED.</p>
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">INDIA | ITALY</p>
+</div>
+</div>
+</footer>
+<script>
+        // Reveal Animations on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Also trigger line drawing if applicable
+                    const line = entry.target.querySelector('.line-draw');
+                    if(line) line.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('h-16', 'bg-surface/95');
+                nav.classList.remove('h-20');
+            } else {
+                nav.classList.add('h-20');
+                nav.classList.remove('h-16', 'bg-surface/95');
+            }
+        });
+
+        // Simple Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroTitle = document.getElementById('hero-title');
+            if(heroTitle) {
+                heroTitle.style.transform = `translateY(${scrolled * 0.3}px)`;
+                heroTitle.style.opacity = 1 - (scrolled / 700);
+            }
+        });
+    </script>
+</body></html>
